@@ -1,0 +1,242 @@
+[
+  {
+    "id": "B01",
+    "expected_category": "billing",
+    "rating": 1,
+    "email": "customer01@example.com",
+    "message": "I was charged twice for my Pro monthly subscription today. Please refund the duplicate $29 charge.",
+    "notes": "Clear duplicate charge and refund request"
+  },
+  {
+    "id": "B02",
+    "expected_category": "billing",
+    "rating": 2,
+    "email": "customer02@example.com",
+    "message": "Where can I download my GST tax invoice for last month's renewal? The billing portal did not send a PDF.",
+    "notes": "Invoice request"
+  },
+  {
+    "id": "B03",
+    "expected_category": "billing",
+    "rating": 2,
+    "email": "customer03@example.com",
+    "message": "I canceled my annual plan three days before renewal, yet my card still got billed today.",
+    "notes": "Subscription cancellation billing dispute"
+  },
+  {
+    "id": "B04",
+    "expected_category": "billing",
+    "rating": 3,
+    "email": "customer04@example.com",
+    "message": "Our team upgraded from 5 seats to 12 seats mid-cycle. Can you explain how the prorated invoice was calculated?",
+    "notes": "Proration and pricing clarification"
+  },
+  {
+    "id": "B05",
+    "expected_category": "billing",
+    "rating": 1,
+    "email": "customer05@example.com",
+    "message": "My UPI payment failed at checkout, money was debited from my bank, and the plan is still on Free tier.",
+    "notes": "Failed checkout payment debit"
+  },
+  {
+    "id": "B06",
+    "expected_category": "billing",
+    "rating": 3,
+    "email": "customer06@example.com",
+    "message": "Please update our billing email address and company VAT number on upcoming receipts.",
+    "notes": "Billing profile and tax ID update"
+  },
+  {
+    "id": "B07",
+    "expected_category": "billing",
+    "rating": 2,
+    "email": "customer07@example.com",
+    "message": "I applied the ANNUAL20 promo code at checkout, but the full price appeared on my credit card statement.",
+    "notes": "Coupon / discount pricing discrepancy"
+  },
+  {
+    "id": "B08",
+    "expected_category": "billing",
+    "rating": 2,
+    "email": "customer08@example.com",
+    "message": "Do you offer nonprofit discounts or custom yearly invoicing via bank transfer for 50 users?",
+    "notes": "Enterprise pricing and invoicing inquiry"
+  },
+  {
+    "id": "B09",
+    "expected_category": "billing",
+    "rating": 1,
+    "email": "customer09@example.com",
+    "message": "The app shows an expired card banner even after I updated my Visa card. Please retry the subscription payment.",
+    "notes": "Edge case mentioning app UI, primary action is subscription payment"
+  },
+  {
+    "id": "B10",
+    "expected_category": "billing",
+    "rating": 2,
+    "email": "customer10@example.com",
+    "message": "Requesting a full refund under your 14-day guarantee because we decided not to roll out the tool this quarter.",
+    "notes": "Explicit refund request"
+  },
+  {
+    "id": "T01",
+    "expected_category": "technical",
+    "rating": 1,
+    "email": "customer11@example.com",
+    "message": "Every time I click Export CSV on the analytics page, the browser tab freezes and throws a 504 timeout error.",
+    "notes": "Reproducible bug and 504 error"
+  },
+  {
+    "id": "T02",
+    "expected_category": "technical",
+    "rating": 1,
+    "email": "customer12@example.com",
+    "message": "SSO login with Google Workspace fails with 'Invalid state parameter' after the latest update.",
+    "notes": "Authentication / login failure"
+  },
+  {
+    "id": "T03",
+    "expected_category": "technical",
+    "rating": 2,
+    "email": "customer13@example.com",
+    "message": "The iOS app crashes immediately on launch after updating to version 2.4.1 on iPhone 15.",
+    "notes": "Mobile crash report"
+  },
+  {
+    "id": "T04",
+    "expected_category": "technical",
+    "rating": 2,
+    "email": "customer14@example.com",
+    "message": "Webhooks stopped firing for our workspace around 14:00 UTC and our endpoint logs show zero incoming requests.",
+    "notes": "Webhook delivery outage"
+  },
+  {
+    "id": "T05",
+    "expected_category": "technical",
+    "rating": 2,
+    "email": "customer15@example.com",
+    "message": "Password reset emails are not arriving, and my account stays locked out after two-factor verification.",
+    "notes": "Account access / 2FA technical issue"
+  },
+  {
+    "id": "T06",
+    "expected_category": "technical",
+    "rating": 3,
+    "email": "customer16@example.com",
+    "message": "Dashboard load times jumped from 1 second to over 18 seconds whenever we filter by last 90 days.",
+    "notes": "Performance degradation"
+  },
+  {
+    "id": "T07",
+    "expected_category": "technical",
+    "rating": 2,
+    "email": "customer17@example.com",
+    "message": "Uploading PDF attachments larger than 3 MB returns an unexpected JSON parse error in the console.",
+    "notes": "File upload failure"
+  },
+  {
+    "id": "T08",
+    "expected_category": "technical",
+    "rating": 1,
+    "email": "customer18@example.com",
+    "message": "API requests with a valid bearer token are intermittently returning HTTP 502 Bad Gateway.",
+    "notes": "API error / gateway failure"
+  },
+  {
+    "id": "T09",
+    "expected_category": "technical",
+    "rating": 2,
+    "email": "customer19@example.com",
+    "message": "Dark mode text inside the settings modal is unreadable because both background and text render white.",
+    "notes": "UI rendering bug"
+  },
+  {
+    "id": "T10",
+    "expected_category": "technical",
+    "rating": 2,
+    "email": "customer20@example.com",
+    "message": "Slack notifications are duplicated three times for every single event triggered in our project.",
+    "notes": "Integration bug"
+  },
+  {
+    "id": "G01",
+    "expected_category": "general",
+    "rating": 5,
+    "email": "customer21@example.com",
+    "message": "Really impressed with how fast and clean the new onboarding flow is. Great job to the team!",
+    "notes": "Positive compliment"
+  },
+  {
+    "id": "G02",
+    "expected_category": "general",
+    "rating": 4,
+    "email": "customer22@example.com",
+    "message": "Feature suggestion: it would be awesome to have keyboard shortcuts for archiving and tagging feedback items.",
+    "notes": "Feature request"
+  },
+  {
+    "id": "G03",
+    "expected_category": "general",
+    "rating": 3,
+    "email": "customer23@example.com",
+    "message": "Where is your primary data hosted, and do you have a SOC 2 Type II report we can review with our security team?",
+    "notes": "Compliance / general inquiry"
+  },
+  {
+    "id": "G04",
+    "expected_category": "general",
+    "rating": 2,
+    "email": "customer24@example.com",
+    "message": "I waited four days for an answer from live chat without any status update on my general question.",
+    "notes": "Service complaint"
+  },
+  {
+    "id": "G05",
+    "expected_category": "general",
+    "rating": 4,
+    "email": "customer25@example.com",
+    "message": "Are you planning to support Hindi and Spanish localization for customer-facing forms later this year?",
+    "notes": "Roadmap / product inquiry"
+  },
+  {
+    "id": "G06",
+    "expected_category": "general",
+    "rating": 5,
+    "email": "customer26@example.com",
+    "message": "Thank you for the helpful documentation walkthrough—our support leads adopted it in one afternoon.",
+    "notes": "Appreciation / feedback"
+  },
+  {
+    "id": "G07",
+    "expected_category": "general",
+    "rating": 3,
+    "email": "customer27@example.com",
+    "message": "Can someone from partnerships reach out regarding integrating ResolveLoop into our agency client workflow?",
+    "notes": "Partnership inquiry"
+  },
+  {
+    "id": "G08",
+    "expected_category": "general",
+    "rating": 4,
+    "email": "customer28@example.com",
+    "message": "Could you add a weekly digest email summarizing resolved feedback themes for product managers?",
+    "notes": "Product enhancement idea"
+  },
+  {
+    "id": "G09",
+    "expected_category": "general",
+    "rating": 3,
+    "email": "customer29@example.com",
+    "message": "What are your standard support hours on weekends and public holidays?",
+    "notes": "Support hours inquiry"
+  },
+  {
+    "id": "G10",
+    "expected_category": "general",
+    "rating": 3,
+    "email": "customer30@example.com",
+    "message": "Not sure yet whether we need the team onboarding session, just sharing that the UI feels intuitive so far.",
+    "notes": "General impression / neutral note"
+  }
+]
