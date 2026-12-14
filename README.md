@@ -44,7 +44,7 @@ ResolveLoop AI closes the feedback loop end-to-end with production safeguards:
 
 ## 4. Live Demo
 
-- **Live Vercel URL:** `<Add your deployed Vercel production URL here>`
+- **Live Vercel URL:** [https://resolveai-ashy.vercel.app/](https://resolveai-ashy.vercel.app/)
 - **Demo Video:** [Watch `brag-output/brag.mp4`](./brag-output/brag.mp4)
 - **Repository:** [mksinha01/ResolveLoop-AI](https://github.com/mksinha01/ResolveLoop-AI)
 
