@@ -15,7 +15,7 @@
 
 ---
 
-## 2. Final Production Testing Checklist (5 Passed / 1 Failed / 6 Pending Manual Fault-Injection & Telegram Tests)
+## 2. Final Production Testing Checklist (6 Passed / 1 Failed / 5 Pending Manual Fault-Injection & Telegram Tests)
 
 | # | Scenario | Expected Behavior | Status | Observed Evidence |
 | :-: | :--- | :--- | :--- | :--- |
@@ -27,7 +27,7 @@
 | 6 | Duplicate feedback | Same `ticket_id` returned within 1-minute bucket (`duplicate: true`) | **Passed (Live)** | First POST returned `201` (`T-MXNJP7LIQJ`, `1658 ms`); immediate duplicate returned `200` (`{"ticket_id":"T-MXNJP7LIQJ","duplicate":true}`, `676 ms`) |
 | 7 | Invalid email | Rejected with HTTP `400` (`api/feedback.js` & `Validate`) | **Passed (Live + Unit)** | Live POST with `not-an-email` returned `400` (`{"error":"Valid email and message (max 2000 chars) required"}`, `1326 ms`) |
 | 8 | Unauthorized staff | Non-allowlisted `/resolve` rejected by `Parse Command` -> `Reply Rejected` | **Pending manual test** | Requires Telegram `/resolve` from an unauthorized account |
-| 9 | Duplicate resolution | Second `/resolve` rejected by `Claim Ticket` -> `Reply Not Open`; no duplicate email | **Pending manual test** | Requires two consecutive `/resolve` replies on one ticket in Telegram |
+| 9 | Duplicate resolution | Second `/resolve` rejected by `Claim Ticket` -> `Reply Not Open`; no duplicate email | **Passed (Live)** | `T-MXNJP45Y71` resolved once (`✅ T-MXNJP45Y71 resolved, customer emailed.`); second `/resolve` rejected with `This ticket is not open: already resolved or being resolved.` (see [`telegram_resolve.jpg`](../assets/telegram_resolve.jpg)) |
 | 10 | Email failure | Status saved as `RESOLVED_EMAIL_PENDING`; 5-min retry loop resends | **Pending fault-injection** | Requires invalid SMTP credential simulation + 5-min retry wait |
 | 11 | Telegram failure | Status stays `ASSIGNMENT_PENDING`; 5-min retry loop delivers & saves `message_id` | **Pending fault-injection** | Requires invalid Telegram chat/bot simulation + 5-min retry wait |
 | 12 | Webhook security | Direct `POST` to n8n without `X-API-Key` is rejected (`401`/`403`) | **Failed (Action Required)** | Live `POST` without `X-API-Key` returned `201 Created` (`T-MXNJP45Y71`, `5622 ms`); ensure Header Auth is published on the live n8n `Feedback Webhook` node and re-test |
@@ -49,7 +49,7 @@ $$\text{Accuracy} = \frac{\text{Correct predictions}}{\text{Total predictions}} 
 | Average end-to-end processing time | `2,042 ms` (`2.04 s`) *(includes Postgres, AI, and Telegram assignment)* |
 | Groq fallback rate | `3.33%` (`1 / 30` — `G10`; `29 / 30` handled by `Jev`) |
 | Telegram assignment rate | `100.00%` (`30 / 30` returned `status: "ASSIGNED"`) |
-| Successful resolution rate | `To measure` *(via Telegram `/resolve` + SMTP verification)* |
+| Successful resolution rate | `100.00%` on tested `/resolve` tickets (`T-MXNJP45Y71`, `T-MXNJQTNT31` confirmed in Telegram + `T-MXNG3ERQLO` verified in Gmail; see [`telegram_resolve.jpg`](../assets/telegram_resolve.jpg), [`customer_email.jpg`](../assets/customer_email.jpg)) |
 | Average Jev API cost per ticket | `$0.00001906` (`$0.0005718` total across all 30 tickets; `453.8` avg input tok, `58` output tok, `148 ms` avg TTFT on `typesafe/jev-1.14-20261014`; plus 1 Groq fallback call on `G10`) |
 
 ### Per-Sample Live Results
