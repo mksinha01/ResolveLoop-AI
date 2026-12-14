@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback · ResolveLoop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 15px;color:#202f25;font:15px/1.5 "Segoe UI",sans-serif;background:radial-gradient(ellipse at 90% 85%,#f4dfbf,transparent 45%),linear-gradient(135deg,#c6d9c2,#f6f5ee 55%,#e8e3d2)}
+.art{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{width:min(100%,510px);min-width:0}
+header{display:flex;align-items:center;justify-content:center;gap:9px;font-size:21px;font-weight:700;letter-spacing:-1px;margin-bottom:23px}
+article{padding:clamp(21px,5vw,40px);border:1px solid white;border-radius:34px;background:linear-gradient(140deg,#fffffff5,#fffefaad);backdrop-filter:blur(26px);box-shadow:0 30px 75px #28352022,0 4px 10px #36442b0a,inset 0 0 3px white}
+h1,h2{font:normal clamp(42px,10vw,59px)/.98 Georgia,serif;letter-spacing:-.055em;margin:0}
+em{color:#526e4a}
+p{margin:15px 0 26px;color:#586359}
+fieldset{padding:0;border:0;min-width:0;margin:0}
+legend,label{font-size:14px;font-weight:600;padding:0}
+#choices{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,2vw,12px);margin:12px 0 23px}
+#choices label{position:relative;cursor:pointer;text-align:center;color:#535d52;font-size:12px;font-weight:500}
+[type=radio]{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.tile{display:grid;place-items:center;border-radius:19px;border:1px solid #fff;background:linear-gradient(#ffffffda,#efefe99c);box-shadow:0 3px 8px #2b422016,inset 0 -1px 2px #16221c0c;aspect-ratio:1;margin-bottom:7px;transition:.2s}
+.face{width:61%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse 38% 21% at 38% 17%,#ffffffbd,transparent),radial-gradient(circle at 42% 32%,#fff7,transparent 53%),var(--tone);box-shadow:inset 0 -4px 6px #66320426,inset 0 1px 2px white,0 3px 4px #49351f24;display:block}
+.face svg{width:100%;display:block}
+label:hover .tile,:checked+.tile{transform:translateY(-3px)}
+:checked+.tile{background:#e5f0da;border-color:#668956;box-shadow:0 4px 12px #4f783328}
+label:has(:checked){color:#304b29!important;font-weight:700!important}
+:focus-visible+.tile,:is(textarea,input,button):focus-visible{outline:3px solid #55794c;outline-offset:3px}
+textarea,[type=email]{width:100%;display:block;font:400 16px/1.5 "Segoe UI",sans-serif;color:inherit;background:#ffffffa8;border:1px solid #34483933;box-shadow:inset 0 2px 4px #26342008;border-radius:14px;padding:12px 14px;margin-top:8px}
+textarea{resize:vertical;min-height:104px}
+small,output{font-size:12px;color:#646d63;font-weight:400}
+output{display:block;text-align:right;margin:4px 0 12px}
+button{width:100%;border-radius:16px;border:1px solid #172619;background:linear-gradient(#445544,#1a291e);color:white;font:600 16px "Segoe UI",sans-serif;padding:16px;margin-top:24px;box-shadow:inset 0 1px 1px #ffffff60,0 5px 12px #20321d25;cursor:pointer}
+button:hover{filter:brightness(1.13)}
+button:disabled{cursor:wait;opacity:.7}
+button svg{vertical-align:middle;margin-left:10px}
+#error{color:#933922;margin:12px 0 0;font-size:14px}
+#done{text-align:center;padding:40px 0}
+#privacy{display:block;margin-top:9px}
+#ticket{padding:16px;background:#ffffff80;border:1px solid white;border-radius:16px}
+#ticketId{display:block;font-size:26px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<svg class="art" aria-hidden="true" viewBox="0 0 1440 940" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="glass" x2=".3" y2="1">
+   <stop stop-color="#799777"/><stop offset=".09" stop-color="#f9fff1"/><stop offset=".34" stop-color="#9fbba0"/><stop offset=".58" stop-color="#eaf6d0"/><stop offset=".84" stop-color="#829d78"/><stop offset="1" stop-color="#fff"/>
+  </linearGradient>
+  <g id="loop" fill="none" stroke="url(#glass)">
+   <ellipse rx="437" ry="204" stroke-width="110"/>
+   <ellipse rx="484" ry="251" stroke="white" stroke-width="3"/>
+   <ellipse rx="397" ry="164" stroke="#fff" stroke-width="2"/>
+  </g>
+ </defs>
+ <use href="#loop" transform="translate(200 380) rotate(-49)" opacity=".54"/>
+ <use href="#loop" transform="translate(1270 720) rotate(-42)" opacity=".45"/>
+</svg>
+<main>
+<header>
+ <svg width="39" height="30" viewBox="0 0 39 30" fill="none" stroke="currentColor" stroke-width="3.8" aria-hidden="true">
+  <rect x="4" y="8" width="21" height="14" rx="7" transform="rotate(-45 14 15)"/>
+  <rect x="14" y="8" width="21" height="14" rx="7" transform="rotate(-45 25 15)"/>
+ </svg>ResolveLoop
+</header>
+<article>
+<form id="form">
+ <h1>How was your<br><em>experience?</em></h1>
+ <p>What worked well? What got in your way?</p>
+ <fieldset id="fields">
+  <legend>Rate your experience</legend>
+  <div id="choices"></div>
+  <label for="feedback">Your feedback</label>
+  <textarea id="feedback" required maxlength="1000" placeholder="Tell us what happened…" rows="3"></textarea>
+  <output id="count" for="feedback">0 / 1000</output>
+  <label for="email">Email address</label>
+  <input id="email" type="email" required autocomplete="email" aria-describedby="privacy" placeholder="you@example.com">
+  <small id="privacy">We’ll use your email to send ticket updates. Please leave passwords and payment details out of your feedback.</small>
+  <button><span id="send">Send feedback</span>
+   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10H18M11 3L18 10L11 17"/></svg>
+  </button>
+ </fieldset>
+ <p id="error" role="alert" hidden>We couldn’t confirm delivery. Your feedback is still here.</p>
+</form>
+<section id="done" tabindex="-1" hidden>
+ <h2>Thank <em>you.</em></h2>
+ <p>We’ve received your feedback. Our team will review it and email you when your ticket is resolved.</p>
+ <div id="ticket" hidden>
+  Your ticket ID
+  <strong id="ticketId"></strong>
+  <small>Keep this ID for future reference.</small>
+ </div>
+ <button id="again">Share more feedback</button>
+</section>
+</article>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId('form'), feedback = byId('feedback'), fields = byId('fields');
+const moods = [
+  ['Awful','#ff9180','M13 31Q20 20 27 31'],
+  ['Poor','#ffb37a','M14 29Q20 24 26 29'],
+  ['Okay','#ffdc79','M14 27H26'],
+  ['Good','#c6df83','M13 25Q20 34 27 25'],
+  ['Great','#8ed4a3','M11 24H29C28 36 12 36 11 24Z']
+];
+byId('choices').innerHTML = moods.map(([label,color,mouth],i) => `
+ <label>
+  <input type="radio" name="rating" value="${i+1}" required>
+  <span class="tile"><span class="face" style="--tone:${color}">
+   <svg viewBox="0 0 40 40" aria-hidden="true" fill="#352f23">
+    <ellipse cx="13" cy="17" rx="1.8" ry="2.6"/>
+    <ellipse cx="27" cy="17" rx="1.8" ry="2.6"/>
+    <path d="${mouth}" fill="${i===4?'#352f23':'none'}" stroke="#352f23" stroke-width="2.2" stroke-linecap="round"/>
+   </svg>
+  </span></span>${label}
+ </label>`).join('');
+feedback.oninput = () => {
+  byId('count').value = feedback.value.length + ' / 1000';
+  feedback.setCustomValidity(feedback.value.trim() ? '' : 'Please enter your feedback.');
+};
+form.onsubmit = async event => {
+  event.preventDefault();
+  if (fields.disabled) return;
+  const payload = {
+    rating: Number(form.elements.rating.value),
+    message: feedback.value.trim(),
+    email: byId('email').value.trim()
+  };
+  fields.disabled = true;
+  byId('send').textContent = 'Sending…';
+  byId('error').hidden = true;
+  try {
+    const response = await fetch('https://manojk88.app.n8n.cloud/webhook/feedback', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload), signal:AbortSignal.timeout(60000)
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    const body = await response.text();
+    let result;
+    if (body.trim() && (response.headers.get('content-type')?.includes('json') || /^\s*[[{]/.test(body))) {
+      const data = JSON.parse(body);
+      result = Array.isArray(data) ? data[0] : data;
+    }
+    if (result?.success === false || result?.error) throw new Error('Ticket rejected');
+    const id = result?.ticketId ?? result?.ticket_id ?? result?.data?.ticketId ?? result?.data?.ticket_id;
+    const ticketId = ['number','string'].includes(typeof id) ? String(id).trim() : '';
+    byId('ticketId').textContent = ticketId;
+    byId('ticket').hidden = !ticketId;
+    form.reset();
+    byId('count').value = '0 / 1000';
+    form.hidden = true;
+    byId('done').hidden = false;
+    byId('done').focus();
+  } catch {
+    byId('error').hidden = false;
+  } finally {
+    fields.disabled = false;
+    byId('send').textContent = 'Send feedback';
+  }
+};
+byId('again').onclick = () => {
+  byId('done').hidden = true;
+  form.hidden = false;
+  form.querySelector('input').focus();
+};
+</script>
+</body>
+</html>
