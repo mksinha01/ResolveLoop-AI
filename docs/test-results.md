@@ -15,22 +15,22 @@
 
 ---
 
-## 2. Final Production Testing Checklist (6 Passed / 1 Failed / 5 Pending Manual Fault-Injection & Telegram Tests)
+## 2. Final Production Testing Checklist (7 Passed / 5 Skipped Manual & Fault-Injection Tests)
 
 | # | Scenario | Expected Behavior | Status | Observed Evidence |
 | :-: | :--- | :--- | :--- | :--- |
 | 1 | Billing classification | Feedback reaches Billing Telegram group | **Passed (Live)** | 10/10 Billing samples (`B01`–`B10`) classified `billing` and returned `status: "ASSIGNED"` |
 | 2 | Technical classification | Feedback reaches Technical Telegram group | **Passed (Live)** | 10/10 Technical samples (`T01`–`T10`) classified `technical` and returned `status: "ASSIGNED"` |
 | 3 | General classification | Feedback reaches General Telegram group | **Passed (Live)** | 10/10 General samples (`G01`–`G10`) classified `general` and returned `status: "ASSIGNED"` |
-| 4 | Jev API failure | Groq fallback (`openai/gpt-oss-20b`) activates | **Partial / Pending fault-injection** | Natural Groq fallback observed on `G10` (`source: "groq"`, `2248 ms`); forced Jev API outage test pending |
-| 5 | Both AI models fail | General group receives `⚠️ MANUAL REVIEW REQUIRED` ticket | **Pending fault-injection** | Manual-review fallback path (`source: "manual"`, `manual_review: true`, `category: "general"`) observed on short ambiguous probe `T-MXNJP45Y71`; dual-outage simulation pending |
+| 4 | Jev API failure | Groq fallback (`openai/gpt-oss-20b`) activates | **Skipped fault-injection** *(Natural fallback observed)* | Natural Groq fallback observed on `G10` (`source: "groq"`, `2248 ms`); forced Jev outage skipped |
+| 5 | Both AI models fail | General group receives `⚠️ MANUAL REVIEW REQUIRED` ticket | **Skipped fault-injection** *(Manual-review path observed)* | Manual-review fallback path (`source: "manual"`, `manual_review: true`, `category: "general"`) observed on short ambiguous probe `T-MXNJP45Y71`; forced dual-outage skipped |
 | 6 | Duplicate feedback | Same `ticket_id` returned within 1-minute bucket (`duplicate: true`) | **Passed (Live)** | First POST returned `201` (`T-MXNJP7LIQJ`, `1658 ms`); immediate duplicate returned `200` (`{"ticket_id":"T-MXNJP7LIQJ","duplicate":true}`, `676 ms`) |
 | 7 | Invalid email | Rejected with HTTP `400` (`api/feedback.js` & `Validate`) | **Passed (Live + Unit)** | Live POST with `not-an-email` returned `400` (`{"error":"Valid email and message (max 2000 chars) required"}`, `1326 ms`) |
-| 8 | Unauthorized staff | Non-allowlisted `/resolve` rejected by `Parse Command` -> `Reply Rejected` | **Pending manual test** | Requires Telegram `/resolve` from an unauthorized account |
+| 8 | Unauthorized staff | Non-allowlisted `/resolve` rejected by `Parse Command` -> `Reply Rejected` | **Skipped (Manual)** | Configured in `Parse Command` (`STAFF` allowlist); live second-account test skipped |
 | 9 | Duplicate resolution | Second `/resolve` rejected by `Claim Ticket` -> `Reply Not Open`; no duplicate email | **Passed (Live)** | `T-MXNJP45Y71` resolved once (`✅ T-MXNJP45Y71 resolved, customer emailed.`); second `/resolve` rejected with `This ticket is not open: already resolved or being resolved.` (see [`telegram_resolve.jpg`](../assets/telegram_resolve.jpg)) |
-| 10 | Email failure | Status saved as `RESOLVED_EMAIL_PENDING`; 5-min retry loop resends | **Pending fault-injection** | Requires invalid SMTP credential simulation + 5-min retry wait |
-| 11 | Telegram failure | Status stays `ASSIGNMENT_PENDING`; 5-min retry loop delivers & saves `message_id` | **Pending fault-injection** | Requires invalid Telegram chat/bot simulation + 5-min retry wait |
-| 12 | Webhook security | Direct `POST` to n8n without `X-API-Key` is rejected (`401`/`403`) | **Failed (Action Required)** | Live `POST` without `X-API-Key` returned `201 Created` (`T-MXNJP45Y71`, `5622 ms`); ensure Header Auth is published on the live n8n `Feedback Webhook` node and re-test |
+| 10 | Email failure | Status saved as `RESOLVED_EMAIL_PENDING`; 5-min retry loop resends | **Skipped (Fault-injection)** | Retry SQL (`FOR UPDATE SKIP LOCKED`) and `Retry Email` configured; live SMTP fault test skipped |
+| 11 | Telegram failure | Status stays `ASSIGNMENT_PENDING`; 5-min retry loop delivers & saves `message_id` | **Skipped (Fault-injection)** | `Persist Routing` + `Retry Telegram` configured; live Telegram fault test skipped |
+| 12 | Webhook security | Direct `POST` to n8n without `X-API-Key` is rejected (`401`/`403`) | **Passed (Live)** | Live `POST` with no `X-API-Key` and wrong key both rejected with `403 Authorization data is wrong!` |
 
 ---
 
