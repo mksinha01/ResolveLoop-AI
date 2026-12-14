@@ -4,6 +4,8 @@ Closed-loop customer feedback routing, AI triage, human-verified resolution, and
 
 > **MautoAI Round 1 Submission** — Engineered for deterministic reliability, failure recovery, server-side secret isolation, and atomic human-in-the-loop resolution.
 
+![ResolveLoop AI Architecture](./assets/architecture.jpg)
+
 ---
 
 ## 1. Project Overview
