@@ -51,4 +51,4 @@ $$\text{Accuracy} = \frac{\text{Correct predictions}}{\text{Total predictions}} 
 | Average processing time | `To measure` |
 | Groq fallback rate | `To measure` |
 | Successful resolution rate | `To measure` |
-| Average API cost per ticket | `To measure` (observed Jev unit cost: `$0.001` / classification) |
+| Average API cost per ticket | `To measure` (observed `Jev 1.14` / TypeSafe calls in OpenRouter: `$0.0000184` and `$0.0000186`, avg `~$0.0000185` / classification) |
