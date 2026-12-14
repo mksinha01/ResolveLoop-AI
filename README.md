@@ -2,7 +2,7 @@
 
 Closed-loop customer feedback routing, AI triage, human-verified resolution, and customer notification system built with **Vercel**, **n8n Cloud**, **Jev (OpenRouter)**, **Groq**, **Supabase PostgreSQL**, **Telegram**, and **SMTP**.
 
-> **MautoAI Round 1 Submission** — Engineered for deterministic reliability, failure recovery, server-side secret isolation, and atomic human-in-the-loop resolution.
+
 
 ![ResolveLoop AI Architecture](./assets/architecture.jpg)
 
