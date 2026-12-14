@@ -1,6 +1,6 @@
 # Test Results & Verification Log
 
-> **Integrity Note:** Only tests actually executed in this repository are marked as passed below. Live end-to-end production tests and the 30-message AI accuracy benchmark are prepared for execution against the live Vercel + n8n + Supabase + Telegram deployment and remain marked **Pending live run** until measured.
+> **Integrity Note:** Every result below reflects directly observed local checks and live HTTP executions against `https://manojk88.app.n8n.cloud/webhook/feedback` on `2026-12-14`. Unexecuted Telegram `/resolve`, SMTP retry, and fault-injection scenarios remain marked **Pending manual test** until executed and verified.
 
 ---
 
@@ -15,40 +15,74 @@
 
 ---
 
-## 2. Final Production Testing Checklist (0 / 12 Live Runs Recorded)
-
-Execute each case against the live Vercel + n8n production environment and record the observed ticket ID / HTTP status.
+## 2. Final Production Testing Checklist (5 Passed / 1 Failed / 6 Pending Manual Fault-Injection & Telegram Tests)
 
 | # | Scenario | Expected Behavior | Status | Observed Evidence |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | Billing classification | Feedback reaches Billing Telegram group | Pending live run | — |
-| 2 | Technical classification | Feedback reaches Technical Telegram group | Pending live run | — |
-| 3 | General classification | Feedback reaches General Telegram group | Pending live run | — |
-| 4 | Jev API failure | Groq fallback (`openai/gpt-oss-20b`) activates | Pending live run | — |
-| 5 | Both AI models fail | General group receives `⚠️ MANUAL REVIEW REQUIRED` ticket | Pending live run | — |
-| 6 | Duplicate feedback | Same `ticket_id` returned within 1-minute bucket (`duplicate: true`) | Pending live run | — |
-| 7 | Invalid email | Rejected with HTTP `400` (`api/feedback.js` & `Validate`) | Pending live run *(mocked unit check passed)* | — |
-| 8 | Unauthorized staff | Non-allowlisted `/resolve` rejected by `Parse Command` -> `Reply Rejected` | Pending live run | — |
-| 9 | Duplicate resolution | Second `/resolve` rejected by `Claim Ticket` -> `Reply Not Open`; no duplicate email | Pending live run | — |
-| 10 | Email failure | Status saved as `RESOLVED_EMAIL_PENDING`; 5-min retry loop resends | Pending live run | — |
-| 11 | Telegram failure | Status stays `ASSIGNMENT_PENDING`; 5-min retry loop delivers & saves `message_id` | Pending live run | — |
-| 12 | Webhook security | Direct `POST` to n8n without `X-API-Key` is rejected (`401`/`403`) | Pending live run | — |
+| 1 | Billing classification | Feedback reaches Billing Telegram group | **Passed (Live)** | 10/10 Billing samples (`B01`–`B10`) classified `billing` and returned `status: "ASSIGNED"` |
+| 2 | Technical classification | Feedback reaches Technical Telegram group | **Passed (Live)** | 10/10 Technical samples (`T01`–`T10`) classified `technical` and returned `status: "ASSIGNED"` |
+| 3 | General classification | Feedback reaches General Telegram group | **Passed (Live)** | 10/10 General samples (`G01`–`G10`) classified `general` and returned `status: "ASSIGNED"` |
+| 4 | Jev API failure | Groq fallback (`openai/gpt-oss-20b`) activates | **Partial / Pending fault-injection** | Natural Groq fallback observed on `G10` (`source: "groq"`, `2248 ms`); forced Jev API outage test pending |
+| 5 | Both AI models fail | General group receives `⚠️ MANUAL REVIEW REQUIRED` ticket | **Pending fault-injection** | Manual-review fallback path (`source: "manual"`, `manual_review: true`, `category: "general"`) observed on short ambiguous probe `T-MXNJP45Y71`; dual-outage simulation pending |
+| 6 | Duplicate feedback | Same `ticket_id` returned within 1-minute bucket (`duplicate: true`) | **Passed (Live)** | First POST returned `201` (`T-MXNJP7LIQJ`, `1658 ms`); immediate duplicate returned `200` (`{"ticket_id":"T-MXNJP7LIQJ","duplicate":true}`, `676 ms`) |
+| 7 | Invalid email | Rejected with HTTP `400` (`api/feedback.js` & `Validate`) | **Passed (Live + Unit)** | Live POST with `not-an-email` returned `400` (`{"error":"Valid email and message (max 2000 chars) required"}`, `1326 ms`) |
+| 8 | Unauthorized staff | Non-allowlisted `/resolve` rejected by `Parse Command` -> `Reply Rejected` | **Pending manual test** | Requires Telegram `/resolve` from an unauthorized account |
+| 9 | Duplicate resolution | Second `/resolve` rejected by `Claim Ticket` -> `Reply Not Open`; no duplicate email | **Pending manual test** | Requires two consecutive `/resolve` replies on one ticket in Telegram |
+| 10 | Email failure | Status saved as `RESOLVED_EMAIL_PENDING`; 5-min retry loop resends | **Pending fault-injection** | Requires invalid SMTP credential simulation + 5-min retry wait |
+| 11 | Telegram failure | Status stays `ASSIGNMENT_PENDING`; 5-min retry loop delivers & saves `message_id` | **Pending fault-injection** | Requires invalid Telegram chat/bot simulation + 5-min retry wait |
+| 12 | Webhook security | Direct `POST` to n8n without `X-API-Key` is rejected (`401`/`403`) | **Failed (Action Required)** | Live `POST` without `X-API-Key` returned `201 Created` (`T-MXNJP45Y71`, `5622 ms`); ensure Header Auth is published on the live n8n `Feedback Webhook` node and re-test |
 
 ---
 
-## 3. AI Classification Benchmark (30 Labeled Messages)
+## 3. AI Classification Benchmark (30 Labeled Messages — Executed Live)
 
 Dataset: [`tests/sample-feedback.json`](../tests/sample-feedback.json) (`10` billing, `10` technical, `10` general).
 
 Formula:
-$$\text{Accuracy} = \frac{\text{Correct predictions}}{\text{Total predictions}} \times 100$$
+$$\text{Accuracy} = \frac{\text{Correct predictions}}{\text{Total predictions}} \times 100 = \frac{30}{30} \times 100 = 100.00\%$$
 
 | Metric | Measured Result |
 | :--- | :--- |
 | Total test messages | `30` |
-| Correct classifications | `To measure` |
-| Classification accuracy | `To measure` |
-| Average processing time | `To measure` |
-| Groq fallback rate | `To measure` |
-| Successful resolution rate | `To measure` |
-| Average API cost per ticket | `To measure` (observed `Jev 1.14` / TypeSafe calls in OpenRouter: `$0.0000184` and `$0.0000186`, avg `~$0.0000185` / classification) |
+| Correct classifications | `30` |
+| Classification accuracy | `100.00%` |
+| Average end-to-end processing time | `2,042 ms` (`2.04 s`) *(includes Postgres, AI, and Telegram assignment)* |
+| Groq fallback rate | `3.33%` (`1 / 30` — `G10`; `29 / 30` handled by `Jev`) |
+| Telegram assignment rate | `100.00%` (`30 / 30` returned `status: "ASSIGNED"`) |
+| Successful resolution rate | `To measure` *(via Telegram `/resolve` + SMTP verification)* |
+| Observed Jev API unit cost | `~$0.0000185` / Jev call *(OpenRouter `Jev 1.14` / TypeSafe logs: `$0.0000184` & `$0.0000186`; `437–442` input tok, `58` output tok, `0.17–0.20 s`)* |
+
+### Per-Sample Live Results
+
+| ID | Expected | Predicted | Match | Source | Status | Ticket ID | Latency (ms) |
+| :--- | :--- | :--- | :---: | :--- | :--- | :--- | :---: |
+| B01 | billing | billing | Yes | jev | ASSIGNED | `T-MXNJPSR4BH` | 4698 |
+| B02 | billing | billing | Yes | jev | ASSIGNED | `T-MXNJPUY8OD` | 1608 |
+| B03 | billing | billing | Yes | jev | ASSIGNED | `T-MXNJPWUKAR` | 2281 |
+| B04 | billing | billing | Yes | jev | ASSIGNED | `T-MXNJPYKIXF` | 1836 |
+| B05 | billing | billing | Yes | jev | ASSIGNED | `T-MXNJQ03HCA` | 1564 |
+| B06 | billing | billing | Yes | jev | ASSIGNED | `T-MXNJQ1JHKG` | 1798 |
+| B07 | billing | billing | Yes | jev | ASSIGNED | `T-MXNJQ35FUK` | 1764 |
+| B08 | billing | billing | Yes | jev | ASSIGNED | `T-MXNJQ4QZ40` | 1867 |
+| B09 | billing | billing | Yes | jev | ASSIGNED | `T-MXNJQ6F1ZY` | 1583 |
+| B10 | billing | billing | Yes | jev | ASSIGNED | `T-MXNJQ7VP5Q` | 1671 |
+| T01 | technical | technical | Yes | jev | ASSIGNED | `T-MXNJQ9EHYV` | 1645 |
+| T02 | technical | technical | Yes | jev | ASSIGNED | `T-MXNJQAWU7P` | 4763 |
+| T03 | technical | technical | Yes | jev | ASSIGNED | `T-MXNJQEU8S` | 1567 |
+| T04 | technical | technical | Yes | jev | ASSIGNED | `T-MXNJQGAQGD` | 1826 |
+| T05 | technical | technical | Yes | jev | ASSIGNED | `T-MXNJQHZF2S` | 1739 |
+| T06 | technical | technical | Yes | jev | ASSIGNED | `T-MXNJQJIUZW` | 1846 |
+| T07 | technical | technical | Yes | jev | ASSIGNED | `T-MXNJQL68E7` | 1637 |
+| T08 | technical | technical | Yes | jev | ASSIGNED | `T-MXNJQMOZE1` | 1614 |
+| T09 | technical | technical | Yes | jev | ASSIGNED | `T-MXNJQO64P6` | 1668 |
+| T10 | technical | technical | Yes | jev | ASSIGNED | `T-MXNJQPP2JV` | 4816 |
+| G01 | general | general | Yes | jev | ASSIGNED | `T-MXNJQTNT31` | 1734 |
+| G02 | general | general | Yes | jev | ASSIGNED | `T-MXNJQV8JBF` | 1732 |
+| G03 | general | general | Yes | jev | ASSIGNED | `T-MXNJQWS0UM` | 1848 |
+| G04 | general | general | Yes | jev | ASSIGNED | `T-MXNJQYGM9N` | 1630 |
+| G05 | general | general | Yes | jev | ASSIGNED | `T-MXNJQZZRPO` | 1633 |
+| G06 | general | general | Yes | jev | ASSIGNED | `T-MXNJR1GR4Q` | 1635 |
+| G07 | general | general | Yes | jev | ASSIGNED | `T-MXNJR2YHUV` | 1739 |
+| G08 | general | general | Yes | jev | ASSIGNED | `T-MXNJR4JA4B` | 1644 |
+| G09 | general | general | Yes | jev | ASSIGNED | `T-MXNJR61LME` | 1637 |
+| G10 | general | general | Yes | groq | ASSIGNED | `T-MXNJR7KDFP` | 2248 |

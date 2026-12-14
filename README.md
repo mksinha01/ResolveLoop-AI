@@ -140,8 +140,9 @@ Full step-by-step instructions are in [`docs/setup.md`](./docs/setup.md).
 
 ## 11. Testing Results
 
-- **Local unit & schema validation:** `api/feedback.js` handler logic, JSON configs, sanitized workflow export, and the 30-sample labeled dataset ([`tests/sample-feedback.json`](./tests/sample-feedback.json)) have been validated locally.
-- **Live end-to-end & 30-message AI benchmark:** Prepared and documented in [`docs/test-results.md`](./docs/test-results.md) as **Pending live run** (metrics are not claimed before live execution).
+- **30-sample live classification benchmark:** `30 / 30` (`100.00%` accuracy) across 10 billing, 10 technical, and 10 general messages in [`tests/sample-feedback.json`](./tests/sample-feedback.json), `100.00%` (`30 / 30`) Telegram `ASSIGNED` delivery, `2,042 ms` average end-to-end latency, and `3.33%` (`1 / 30`) natural Groq fallback rate (`29` Jev, `1` Groq).
+- **Live validation & deduplication:** Invalid email returned HTTP `400`; duplicate submission within 1 minute returned HTTP `200` with `duplicate: true` and the original `ticket_id`.
+- **Full checklist & open verification items:** See [`docs/test-results.md`](./docs/test-results.md) (including republishing n8n Header Auth verification and Telegram `/resolve` + fault-injection checks).
 
 ---
 
