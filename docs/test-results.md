@@ -50,7 +50,7 @@ $$\text{Accuracy} = \frac{\text{Correct predictions}}{\text{Total predictions}} 
 | Groq fallback rate | `3.33%` (`1 / 30` — `G10`; `29 / 30` handled by `Jev`) |
 | Telegram assignment rate | `100.00%` (`30 / 30` returned `status: "ASSIGNED"`) |
 | Successful resolution rate | `To measure` *(via Telegram `/resolve` + SMTP verification)* |
-| Observed Jev API unit cost | `~$0.0000185` / Jev call *(OpenRouter `Jev 1.14` / TypeSafe logs: `$0.0000184` & `$0.0000186`; `437–442` input tok, `58` output tok, `0.17–0.20 s`)* |
+| Average Jev API cost per ticket | `$0.00001906` (`$0.0005718` total across all 30 tickets; `453.8` avg input tok, `58` output tok, `148 ms` avg TTFT on `typesafe/jev-1.14-20261014`; plus 1 Groq fallback call on `G10`) |
 
 ### Per-Sample Live Results
 
