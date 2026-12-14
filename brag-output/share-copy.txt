@@ -1,0 +1,1 @@
+﻿“I was charged twice.” I built ResolveLoop AI to route feedback like this to Billing. A teammate checks the charge, replies in Telegram, and the customer gets the answer by email.

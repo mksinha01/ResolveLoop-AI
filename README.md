@@ -4,6 +4,10 @@ Closed-loop customer feedback routing, AI triage, human-verified resolution, and
 
 
 
+[![Watch ResolveLoop AI Demo Video](./brag-output/brag.jpg)](./brag-output/brag.mp4)
+
+> **[▶ Watch Demo Video (`brag-output/brag.mp4`)](./brag-output/brag.mp4)**
+
 ![ResolveLoop AI Architecture](./assets/architecture.jpg)
 
 ---
@@ -41,7 +45,7 @@ ResolveLoop AI closes the feedback loop end-to-end with production safeguards:
 ## 4. Live Demo
 
 - **Live Vercel URL:** `<Add your deployed Vercel production URL here>`
-- **Demo Video (2–3 min):** `<Add your demo video link here>`
+- **Demo Video:** [Watch `brag-output/brag.mp4`](./brag-output/brag.mp4)
 - **Repository:** [mksinha01/ResolveLoop-AI](https://github.com/mksinha01/ResolveLoop-AI)
 
 ---
